@@ -13,10 +13,13 @@ test.beforeEach(async ({ page }) => {
   await expect(page.locator('#cut')).toHaveAttribute('aria-pressed', 'true')
 })
 
-test('нажатие на телевизор в наклонном разрезе выбирает гостиную', async ({ page }) => {
-  await page.setViewportSize({ width: 1270, height: 800 })
-  await page.mouse.click(476, 280)
-  await expect(page.locator('#selection strong')).toHaveText('Кухня-гостиная')
+test.describe('выбор комнаты в разрезе', () => {
+  test.use({ viewport: { width: 1270, height: 800 } })
+
+  test('нажатие на телевизор в наклонном разрезе выбирает гостиную', async ({ page }) => {
+    await page.mouse.click(476, 280)
+    await expect(page.locator('#selection strong')).toHaveText('Кухня-гостиная')
+  })
 })
 
 test('слои, высота среза и измерение по двум точкам', async ({ page }) => {
