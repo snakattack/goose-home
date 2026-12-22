@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f5f2" />
+    <title>Goose Home — Квартира в 3D</title>
+    <link rel="icon" href="./goose.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body data-mode="cut">
+    <main id="viewport" aria-label="Модель квартиры">
+      <canvas
+        id="scene"
+        aria-label="Квартира в 3D. Перетащите для обзора, прокрутите для масштаба."
+      ></canvas>
+      <svg id="marks" aria-hidden="true"></svg>
+      <div id="labels"></div>
+      <div id="stick" aria-hidden="true"><div></div></div>
+    </main>
+    <div id="ui"></div>
+    <output id="notice" hidden></output>
+    <div id="loading">
+      <img src="./goose.svg" width="46" height="46" alt="" /><span>Загружаем квартиру…</span>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
